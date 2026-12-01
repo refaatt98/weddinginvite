@@ -4,7 +4,7 @@ import Home from './pages/Home'
 import Story from './pages/Story'
 import Details from './pages/Details'
 import Gallery from './pages/Gallery'
-import Rsvp from './pages/Rsvp'
+import Admin from './pages/Admin'
 import NotFound from './pages/NotFound'
 
 export default function App() {
@@ -15,9 +15,9 @@ export default function App() {
         <Route path="story" element={<Story />} />
         <Route path="details" element={<Details />} />
         <Route path="gallery" element={<Gallery />} />
-        <Route path="rsvp" element={<Rsvp />} />
         <Route path="*" element={<NotFound />} />
       </Route>
+      <Route path="admin" element={<Admin />} />
     </Routes>
   )
 }

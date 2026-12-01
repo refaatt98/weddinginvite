@@ -12,7 +12,7 @@ export default function Header() {
   return (
     <header
       className={`sticky top-0 z-40 transition-all duration-300 ${
-        scrolled ? 'border-b border-linen/70 bg-cream/85 backdrop-blur-md' : 'bg-transparent'
+        scrolled ? 'border-b border-linen/70 bg-cream/85 backdrop-blur-md' : 'bg-cream/40 backdrop-blur-[2px]'
       }`}
     >
       <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4 sm:h-16 sm:px-6">
@@ -39,9 +39,7 @@ export default function Header() {
           ))}
         </nav>
 
-        <Link to="/rsvp" className="btn-primary hidden !px-4 !py-2 !text-[12.5px] sm:inline-flex md:hidden lg:inline-flex">
-          أكّد حضورك
-        </Link>
+        <span className="hidden w-[120px] lg:block" />
       </div>
     </header>
   )

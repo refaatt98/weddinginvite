@@ -5,14 +5,18 @@ import Header from './Header'
 import Footer from './Footer'
 import BottomNav from './BottomNav'
 import Petals from './Petals'
+import FloralBackdrop from './FloralBackdrop'
 
 export default function Layout() {
   const { pathname } = useLocation()
-  useEffect(() => window.scrollTo({ top: 0 }), [pathname])
+  useEffect(() => {
+    window.scrollTo({ top: 0 })
+  }, [pathname])
 
   return (
     <div className="relative flex min-h-dvh flex-col">
-      <Petals count={12} />
+      <FloralBackdrop />
+      <Petals count={10} />
       <Header />
       <AnimatePresence mode="wait">
         <motion.main

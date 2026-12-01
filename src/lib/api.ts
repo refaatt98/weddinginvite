@@ -3,12 +3,13 @@
  * كل الصفحات تجلب البيانات من هنا فقط.
  * عند ربط Supabase لاحقاً، يكفي تعديل هذا الملف.
  */
-import type { GalleryItem, RsvpInput, RsvpResult, ScheduleItem, StoryEvent, Wedding, Wish } from '../types'
+import type { RsvpRecord, GalleryItem, RsvpInput, RsvpResult, ScheduleItem, StoryEvent, Wedding, Wish } from '../types'
 import { wedding } from '../data/wedding'
 import { story } from '../data/story'
 import { schedule } from '../data/schedule'
 import { gallery } from '../data/gallery'
 import { wishes as seedWishes } from '../data/wishes'
+import { rsvps } from '../data/rsvps'
 
 const LATENCY = 250
 const WISHES_KEY = 'wi:wishes'
@@ -80,4 +81,9 @@ export async function submitRsvp(input: RsvpInput): Promise<RsvpResult> {
 
 export async function getMyRsvp(): Promise<RsvpResult | null> {
   return delay(readLocal<RsvpResult | null>(RSVP_KEY, null), 100)
+}
+
+/** لوحة الإدارة: قائمة ردود الحضور */
+export async function getRsvps(): Promise<RsvpRecord[]> {
+  return delay([...rsvps].sort((a, b) => b.createdAt.localeCompare(a.createdAt)))
 }

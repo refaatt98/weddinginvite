@@ -89,9 +89,9 @@ export default function Home() {
               </motion.div>
 
               <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.6, ease }} className="mt-6 flex justify-center gap-2.5">
-                <Link to="/rsvp" className="btn-primary">
+                <Link to="/story" className="btn-primary">
                   <Sparkles className="h-4 w-4" />
-                  تأكيد الحضور
+                  قصتنا
                 </Link>
                 <Link to="/details" className="btn-ghost">
                   <MapPin className="h-4 w-4" />
@@ -166,7 +166,7 @@ export default function Home() {
               {[
                 { to: '/story', t: 'قصتنا', d: 'من اللقاء الأول إلى يوم العمر', tone: 'from-blush to-ivory' },
                 { to: '/gallery', t: 'لحظاتنا', d: 'ذكريات صغيرة صنعت الحكاية', tone: 'from-sand to-ivory' },
-                { to: '/rsvp', t: 'دفتر التهاني', d: 'اترك لنا كلمة تبقى للذكرى', tone: 'from-petal/50 to-ivory' },
+                { to: '/details', t: 'برنامج الأمسية', d: 'كل تفاصيل يومنا المنتظر', tone: 'from-petal/50 to-ivory' },
               ].map((x, i) => (
                 <Reveal key={x.to} delay={i * 0.08}>
                   <Link to={x.to} className={`group relative block overflow-hidden rounded-2xl border border-linen/70 bg-gradient-to-br ${x.tone} px-5 py-5 transition hover:-translate-y-0.5`} style={{ boxShadow: 'var(--shadow-soft)' }}>
@@ -183,7 +183,7 @@ export default function Home() {
           <section className="px-4 pt-6 text-center">
             <Reveal>
               <p className="font-display text-[22px] text-ink sm:text-[26px]">وجودكم يكمّل فرحتنا</p>
-              <p className="mt-1 text-[12.5px] text-muted">نرجو تأكيد الحضور قبل ١ نيسان ٢٠٢٧</p>
+              <p className="mt-1 text-[12.5px] text-muted">بانتظاركم لنصنع معاً ذكرى لا تُنسى</p>
             </Reveal>
           </section>
         </>

@@ -77,3 +77,14 @@ export interface RsvpResult {
   attending: boolean
   guests: number
 }
+
+export interface RsvpRecord {
+  id: string
+  name: string
+  phone: string
+  side: 'groom' | 'bride'
+  attending: boolean
+  guests: number
+  message?: string
+  createdAt: string
+}

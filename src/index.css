@@ -9,15 +9,19 @@
   --color-cream: #f8f2ea;
   --color-sand: #efe3d3;
   --color-linen: #e6d5c0;
-  --color-blush: #f4dadd;
-  --color-petal: #e9b8c0;
-  --color-rose: #d48e9b;
-  --color-rose-deep: #b4677a;
-  --color-gold: #c3a173;
+  --color-blush: #f1dcd8;
+  --color-petal: #e3bcb8;
+  --color-rose: #c89a98;
+  --color-rose-deep: #9c6a6c;
+  --color-gold: #b8956a;
   --color-gold-soft: #dcc6a3;
   --color-ink: #4b3a33;
   --color-cocoa: #6e5a50;
   --color-muted: #9a887d;
+
+  --color-mauve: #b58b88;
+  --color-sage: #a7b09c;
+  --color-mist: #dfe3e3;
 
   /* خطوط */
   --font-display: "Aref Ruqaa", "Amiri", serif;
@@ -51,10 +55,6 @@
     font-size: 15px;
     line-height: 1.75;
     overflow-x: hidden;
-    background-image:
-      radial-gradient(circle at 100% 0%, rgb(244 218 221 / 0.55), transparent 40%),
-      radial-gradient(circle at 0% 100%, rgb(230 213 192 / 0.6), transparent 45%);
-    background-attachment: fixed;
   }
   @media (min-width: 768px) {
     body { font-size: 16px; }
