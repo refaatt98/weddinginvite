@@ -1,14 +1,13 @@
 import { Link } from 'react-router'
 import { motion } from 'motion/react'
-import { CalendarDays, Clock, MapPin, ArrowLeft, Sparkles } from 'lucide-react'
+import { CalendarDays, Clock, MapPin, ArrowLeft, Sparkles, MailCheck } from 'lucide-react'
 import { getWedding } from '../lib/api'
 import { useApi } from '../lib/useApi'
-import { formatHijri, formatTime, parts } from '../lib/format'
+import { formatDate, formatHijri, formatTime, parts } from '../lib/format'
 import Countdown from '../components/Countdown'
 import Reveal from '../components/Reveal'
 import SectionTitle from '../components/SectionTitle'
 import Loader from '../components/Loader'
-import EnvelopeIntro from '../components/EnvelopeIntro'
 import { Arch, Divider, FloralCorner, Rose } from '../components/Ornaments'
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -18,7 +17,6 @@ export default function Home() {
 
   return (
     <>
-      <EnvelopeIntro />
       {!w ? (
         <Loader />
       ) : (
@@ -160,6 +158,23 @@ export default function Home() {
             </div>
           </section>
 
+          <section aria-labelledby="home-rsvp-title" className="px-4 py-6">
+            <Reveal className="card mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-7">
+              <div className="flex items-center gap-3.5">
+                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-sand text-cocoa">
+                  <MailCheck aria-hidden="true" className="size-5" />
+                </span>
+                <div>
+                  <h2 id="home-rsvp-title" className="font-display text-[23px] leading-tight text-ink">الحضور</h2>
+                  <p className="mt-1 text-[13px] text-cocoa">نرجو الردّ قبل {formatDate(w.rsvpDeadline)}</p>
+                </div>
+              </div>
+              <Link to="/rsvp" className="btn-primary">
+                تأكيد الحضور <ArrowLeft aria-hidden="true" className="size-4" />
+              </Link>
+            </Reveal>
+          </section>
+
           {/* ===== Explore ===== */}
           <section className="px-4 py-10">
             <div className="mx-auto grid max-w-4xl gap-3 sm:grid-cols-3">
@@ -178,13 +193,6 @@ export default function Home() {
                 </Reveal>
               ))}
             </div>
-          </section>
-
-          <section className="px-4 pt-6 text-center">
-            <Reveal>
-              <p className="font-display text-[22px] text-ink sm:text-[26px]">وجودكم يكمّل فرحتنا</p>
-              <p className="mt-1 text-[12.5px] text-muted">نرجو تأكيد الحضور قبل ١ نيسان ٢٠٢٧</p>
-            </Reveal>
           </section>
         </>
       )}
