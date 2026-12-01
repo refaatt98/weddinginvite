@@ -1,19 +1,27 @@
 import { Outlet, useLocation } from 'react-router'
 import { AnimatePresence, motion } from 'motion/react'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import Header from './Header'
 import Footer from './Footer'
 import BottomNav from './BottomNav'
 import Petals from './Petals'
+import EnvelopeIntro from './EnvelopeIntro'
 
 export default function Layout() {
   const { pathname } = useLocation()
-  useEffect(() => window.scrollTo({ top: 0 }), [pathname])
+  const [introOpened, setIntroOpened] = useState(false)
+  const showIntro = (pathname === '/' || pathname === '') && !introOpened
+
+  useEffect(() => {
+    window.scrollTo({ top: 0 })
+  }, [pathname])
 
   return (
     <div className="relative flex min-h-dvh flex-col">
+      <div aria-hidden="true" className="garden-background garden-page-background" />
       <Petals count={12} />
       <Header />
+      {showIntro && <EnvelopeIntro onOpen={() => setIntroOpened(true)} />}
       <AnimatePresence mode="wait">
         <motion.main
           key={pathname}
