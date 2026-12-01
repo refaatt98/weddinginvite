@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+/* =========================================================
+   Design tokens — غيّر الألوان والخطوط من هنا فقط
+   ========================================================= */
+@theme {
+  /* ألوان */
+  --color-ivory: #fffdf9;
+  --color-cream: #f8f2ea;
+  --color-sand: #efe3d3;
+  --color-linen: #e6d5c0;
+  --color-blush: #f4dadd;
+  --color-petal: #e9b8c0;
+  --color-rose: #d48e9b;
+  --color-rose-deep: #b4677a;
+  --color-gold: #c3a173;
+  --color-gold-soft: #dcc6a3;
+  --color-ink: #4b3a33;
+  --color-cocoa: #6e5a50;
+  --color-muted: #9a887d;
+
+  /* خطوط */
+  --font-display: "Aref Ruqaa", "Amiri", serif;
+  --font-serif: "Amiri", serif;
+  --font-sans: "Tajawal", system-ui, sans-serif;
+  --font-latin: "Cormorant Garamond", "Amiri", serif;
+
+  /* ظلال */
+  --shadow-soft: 0 1px 2px rgb(75 58 51 / 0.04), 0 8px 24px -12px rgb(75 58 51 / 0.18);
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.8) inset, 0 12px 32px -18px rgb(110 90 80 / 0.35);
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-shimmer: shimmer 3.5s linear infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) }
+  50% { transform: translateY(-6px) }
+}
+@keyframes shimmer {
+  to { background-position: 200% center }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+    font-size: 15px;
+    line-height: 1.75;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 100% 0%, rgb(244 218 221 / 0.55), transparent 40%),
+      radial-gradient(circle at 0% 100%, rgb(230 213 192 / 0.6), transparent 45%);
+    background-attachment: fixed;
+  }
+  @media (min-width: 768px) {
+    body { font-size: 16px; }
+  }
+  ::selection { background: var(--color-petal); color: var(--color-ink); }
+  button { cursor: pointer; }
+  input, textarea { font: inherit; }
+}
+
+@utility card {
+  border-radius: 1rem;
+  border: 1px solid rgb(230 213 192 / 0.7);
+  background: rgb(255 253 249 / 0.82);
+  backdrop-filter: blur(4px);
+  box-shadow: var(--shadow-card);
+}
+
+@utility gold-text {
+  background: linear-gradient(90deg, var(--color-gold), #e7cfa5, var(--color-rose-deep), var(--color-gold));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: var(--animate-shimmer);
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[13px] font-medium transition active:scale-[0.97];
+}
+
+@utility btn-primary {
+  @apply btn bg-rose-deep text-ivory hover:bg-rose;
+  box-shadow: 0 8px 20px -10px var(--color-rose-deep);
+}
+
+@utility btn-ghost {
+  @apply btn border border-gold/50 text-cocoa hover:bg-sand/60;
+}
+
+@utility field {
+  @apply w-full rounded-xl border border-linen bg-ivory px-3.5 py-2.5 text-[14px] text-ink outline-none transition placeholder:text-muted/70 focus:border-rose focus:ring-2 focus:ring-blush;
+}
+
+@utility label {
+  @apply mb-1.5 block text-[12px] font-medium text-cocoa;
+}
+
+@utility paper {
+  background-image:
+    linear-gradient(rgb(255 253 249 / 0.93), rgb(255 253 249 / 0.93)),
+    repeating-linear-gradient(45deg, var(--color-sand) 0 1px, transparent 1px 9px);
+}
