@@ -8,7 +8,6 @@ import Countdown from '../components/Countdown'
 import Reveal from '../components/Reveal'
 import SectionTitle from '../components/SectionTitle'
 import Loader from '../components/Loader'
-import EnvelopeIntro from '../components/EnvelopeIntro'
 import { Arch, Divider, FloralCorner, Rose } from '../components/Ornaments'
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -18,7 +17,6 @@ export default function Home() {
 
   return (
     <>
-      <EnvelopeIntro />
       {!w ? (
         <Loader />
       ) : (
@@ -159,6 +157,7 @@ export default function Home() {
               </Reveal>
             </div>
           </section>
+
 
           {/* ===== Explore ===== */}
           <section className="px-4 py-10">

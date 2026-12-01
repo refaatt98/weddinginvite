@@ -5,7 +5,6 @@ import { CheckCircle2, XCircle, Users, Search, MessageCircleHeart, Phone, ArrowR
 import { getRsvps, getWedding } from '../lib/api'
 import { useApi } from '../lib/useApi'
 import { relativeTime, toArabicDigits, formatDate } from '../lib/format'
-import FloralBackdrop from '../components/FloralBackdrop'
 import Loader from '../components/Loader'
 import Countdown from '../components/Countdown'
 import { Monogram } from '../components/Ornaments'
@@ -61,7 +60,7 @@ export default function Admin() {
 
   return (
     <div className="relative min-h-dvh">
-      <FloralBackdrop />
+      <div aria-hidden="true" className="garden-background garden-page-background" />
       <div className="relative z-10 mx-auto max-w-5xl px-4 pb-16 pt-5 sm:px-6">
         {/* رأس اللوحة */}
         <header className="flex items-center justify-between">
